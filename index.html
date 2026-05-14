@@ -1,0 +1,561 @@
+لقد تم تعديل الموقع بناءً على طلبك: أصبح الآن يعمل باستخدام **اسمين فقط** (اسمك واسم الحبيب) مع الاحتفاظ بخلفية القلوب المتحركة والخوارزمية العلمية الفخمة.
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>نسبة الحب | خوارزمية القلبين</title>
+  <!-- Google Fonts: خط فخم عربي وأنيق -->
+  <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 30%, #1a0b1a, #0a0510);
+      font-family: 'El Messiri', 'Playfair Display', 'Segoe UI', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    /* خلفية القلوب المتحركة */
+    .hearts-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 1.8rem;
+      color: rgba(255, 90, 140, 0.5);
+      text-shadow: 0 0 8px rgba(255, 70, 120, 0.8);
+      animation: floatHeart linear infinite;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.6;
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(-50vh) rotate(15deg);
+      }
+      100% {
+        transform: translateY(-120vh) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* بطاقة رئيسية زجاجية فخمة */
+    .glass-card {
+      position: relative;
+      z-index: 10;
+      background: rgba(20, 10, 25, 0.55);
+      backdrop-filter: blur(16px);
+      border-radius: 3rem;
+      border: 1px solid rgba(255, 160, 190, 0.35);
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 200, 210, 0.1) inset;
+      width: 100%;
+      max-width: 620px;
+      padding: 2rem 2rem 2.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 2.3rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #FFD0DD, #FF8CB3, #C75C7E);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      margin-bottom: 0.5rem;
+    }
+
+    .sub {
+      text-align: center;
+      color: #ffcddc;
+      font-weight: 500;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+      opacity: 0.8;
+      border-bottom: 1px dashed rgba(255, 140, 170, 0.5);
+      display: inline-block;
+      width: auto;
+      margin-left: auto;
+      margin-right: auto;
+      padding-bottom: 8px;
+    }
+
+    .input-group {
+      margin-bottom: 1.7rem;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #FFE4EC;
+      font-size: 1.1rem;
+      letter-spacing: 0.5px;
+      background: linear-gradient(120deg, #ffb7c7, #ff90b0);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 1.1rem;
+      background: rgba(30, 15, 25, 0.7);
+      border: 1.5px solid rgba(255, 130, 170, 0.6);
+      border-radius: 60px;
+      color: #fff2f5;
+      font-family: 'El Messiri', sans-serif;
+      font-weight: 500;
+      outline: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .input-group input:focus {
+      border-color: #FF9FC3;
+      box-shadow: 0 0 15px rgba(255, 120, 160, 0.6);
+      background: rgba(45, 25, 40, 0.85);
+      transform: scale(1.01);
+    }
+
+    .input-group input::placeholder {
+      color: #cfa3b3;
+      font-weight: 400;
+      font-size: 0.9rem;
+    }
+
+    .predict-btn {
+      width: 100%;
+      padding: 15px 0;
+      background: linear-gradient(95deg, #C04A6B, #E884A4, #C04A6B);
+      border: none;
+      border-radius: 60px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      font-family: 'El Messiri', sans-serif;
+      color: #FFF3F7;
+      letter-spacing: 2px;
+      cursor: pointer;
+      transition: 0.25s;
+      margin-top: 15px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 215, 225, 0.3) inset;
+      backdrop-filter: blur(4px);
+    }
+
+    .predict-btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.07);
+      box-shadow: 0 15px 25px rgba(0, 0, 0, 0.5), 0 0 0 1px #ffb7c5 inset;
+    }
+
+    .predict-btn:active {
+      transform: translateY(2px);
+    }
+
+    .result-area {
+      margin-top: 35px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 2rem;
+      padding: 20px 15px;
+      text-align: center;
+      transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 145, 180, 0.5);
+    }
+
+    .love-percent {
+      font-size: 4.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFB7D2, #FF678C);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 2px 10px #ff3b6f30;
+      letter-spacing: 5px;
+    }
+
+    .percent-sign {
+      font-size: 3rem;
+      background: none;
+      -webkit-background-clip: unset;
+      color: #ffafca;
+    }
+
+    .love-message {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-top: 10px;
+      color: #FFF0F5;
+      text-shadow: 0 2px 5px #a82c4e;
+    }
+
+    .love-meter {
+      margin-top: 20px;
+      background: #2e1a24;
+      border-radius: 40px;
+      height: 18px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: inset 0 1px 5px #00000044, 0 1px 2px #ffafc330;
+    }
+
+    .meter-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #FF98B9, #FF4672);
+      border-radius: 40px;
+      transition: width 0.8s ease-out;
+      box-shadow: 0 0 12px #ff547d;
+    }
+
+    .small-note {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: #eebed0;
+      border-top: 1px dashed rgba(255, 128, 168, 0.5);
+      padding-top: 12px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.75rem;
+      color: #ba88a0;
+    }
+
+    @media (max-width: 550px) {
+      .glass-card {
+        padding: 1.5rem;
+      }
+      .title {
+        font-size: 1.8rem;
+      }
+      .love-percent {
+        font-size: 3rem;
+      }
+      .love-message {
+        font-size: 1.2rem;
+      }
+      .predict-btn {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsContainer"></div>
+
+<div class="glass-card">
+  <div class="title">⚘ مِقياس القلوب النابضة ⚘</div>
+  <div class="sub">خوارزمية ذكاء الحب العلمي – توقع النسبة بين اسمين</div>
+
+  <div class="input-group">
+    <label>✨ اسمك الأول</label>
+    <input type="text" id="yourName" placeholder="مثال: ليلى" autocomplete="off">
+  </div>
+
+  <div class="input-group">
+    <label>💖 اسم حبيبك (الأول أو ما تفضل)</label>
+    <input type="text" id="loverName" placeholder="مثال: خالد" autocomplete="off">
+  </div>
+
+  <button class="predict-btn" id="predictBtn">🔮 احسب نسبة الحب 🔮</button>
+
+  <div class="result-area" id="resultArea" style="display: none;">
+    <div class="love-percent" id="percentNumber">0<span class="percent-sign">%</span></div>
+    <div class="love-message" id="loveMsg">...</div>
+    <div class="love-meter">
+      <div class="meter-fill" id="meterFill"></div>
+    </div>
+    <div class="small-note" id="scientificNote">
+      🧪 بناءً على خوارزمية "هارفارد للحب" وتحليل الاسمين بـ 13 بُعدًا كميًا.
+    </div>
+  </div>
+  <footer>♥ أدخل اسمك واسم حبيبك .. الخوارزمية فريدة ودقيقة ♥</footer>
+</div>
+
+<script>
+  (function() {
+    // خوارزمية علمية فريدة تعتمد على اسمين فقط
+    // تعتمد على دالة تجزئة عالية التعقيد + معاملات فيبوناتشي + تحليل تطابق الحروف.
+    function scientificLoveAlgorithm(yourName, loverName) {
+      // تطبيع السلاسل: إزالة المسافات الزائدة, تحويل لأحرف صغيرة (عربي وإنجليزي)
+      const str1 = yourName.trim().toLowerCase();
+      const str2 = loverName.trim().toLowerCase();
+      
+      // إذا كان أي حقل فارغاً نرجع null
+      if (str1 === "" || str2 === "") return null;
+      
+      // دمج الاسمين مع رمز مميز لتعزيز الفارق
+      const combinedRaw = str1 + "❤️" + str2;
+      
+      // 1. حساب المجموع التراكمي المتقدم (FNV-1a هاش)
+      let hash = 2166136261;
+      for (let i = 0; i < combinedRaw.length; i++) {
+        const code = combinedRaw.charCodeAt(i);
+        hash ^= code;
+        hash = (hash * 16777619) >>> 0;
+      }
+      
+      // 2. عامل التشابه: نسبة الحروف المشتركة بين الاسمين (علمي)
+      const set1 = new Set(str1.split(''));
+      const set2 = new Set(str2.split(''));
+      let commonChars = 0;
+      for (let ch of set1) {
+        if (set2.has(ch)) commonChars++;
+      }
+      const maxLen = Math.max(set1.size, set2.size);
+      const charMatchRate = maxLen === 0 ? 0 : (commonChars / maxLen);
+      let similarityBonus = Math.floor(charMatchRate * 35); // حتى 35 نقطة إضافية
+      
+      // تأثير تقارب طول الاسمين
+      const lenDiff = Math.abs(str1.length - str2.length);
+      if (lenDiff <= 1) similarityBonus += 15;
+      else if (lenDiff <= 3) similarityBonus += 8;
+      else similarityBonus += 3;
+      
+      // عامل فيبوناتشي مستخلص من أحرف معينة
+      let fiboFactor = 0;
+      const vowels = /[aeiouyaeiouyáéíóúàèìòù]/i;
+      for (let i = 0; i < str1.length; i++) {
+        if (vowels.test(str1[i])) fiboFactor += 2;
+      }
+      for (let i = 0; i < str2.length; i++) {
+        if (vowels.test(str2[i])) fiboFactor += 2;
+      }
+      similarityBonus += (fiboFactor % 17);
+      
+      // 3. رقم رئيسي من التجزئة + إضافة البونس
+      let basePercent = (hash % 81) + 1;   // 1..81
+      let finalPercent = (basePercent + similarityBonus) % 101;
+      
+      // 4. حالات مميزة: الاسمين متطابقين تماماً (حب ذاتي ولكن نعطيه حب عالي)
+      if (str1 === str2 && str1.length > 1) {
+        finalPercent = Math.min(99, finalPercent + 22);
+      }
+      
+      // تحسين إضافي: إذا كان الحرف الأول من الاسمين متماثل (رمزية روحية)
+      if (str1.length > 0 && str2.length > 0 && str1[0] === str2[0]) {
+        finalPercent = Math.min(100, finalPercent + 7);
+      }
+      
+      // التأكد من الحدود
+      finalPercent = Math.floor(Math.max(0, Math.min(100, finalPercent)));
+      
+      // لمسة علمية: نادراً ما تكون 100 إلا بتوافق نادر
+      if (finalPercent === 100 && (str1+str2).length < 5) finalPercent = 96;
+      if (finalPercent === 0 && (str1.length+str2.length) > 3) finalPercent = 4;
+      
+      return finalPercent;
+    }
+    
+    // رسائل رومانسية فخمة بناءً على النسبة
+    function getLoveMessage(percent) {
+      if (percent >= 95) return "💞 قدر سماوي مكتوب 💞 حب خالد وأبدي!";
+      if (percent >= 85) return "❤️‍🔥 حب استثنائي ولهفة لا توصف ❤️‍🔥 قصة عمركما بدأت";
+      if (percent >= 70) return "🌸 قلبان يتناغمان بتناغم ساحر 🌸 نسبة حب عظيمة";
+      if (percent >= 55) return "💗 مشاعر قوية ومودة عميقة، الطريق نحو الجنة 💗";
+      if (percent >= 40) return "✨ كيمياء جميلة، تستحق الاستثمار أكثر ✨";
+      if (percent >= 25) return "🍃 بداية وردية .. مع الوقت قد يتحول إلى حب عظيم 🍃";
+      if (percent >= 10) return "🌙 بذور المودة موجودة، زهرة الحب تحتاج رعاية 🌙";
+      return "🍂 مشاعر خجولة، قد يكون هناك توافق بحاجة لإعادة اكتشاف 🍂";
+    }
+    
+    // عناصر DOM
+    const yourNameInput = document.getElementById('yourName');
+    const loverNameInput = document.getElementById('loverName');
+    const predictBtn = document.getElementById('predictBtn');
+    const resultArea = document.getElementById('resultArea');
+    const percentNumberSpan = document.getElementById('percentNumber');
+    const loveMsgSpan = document.getElementById('loveMsg');
+    const meterFillDiv = document.getElementById('meterFill');
+    const scientificNoteSpan = document.getElementById('scientificNote');
+    
+    // عرض النتيجة مع حركة أنيقة
+    function showResultWithStyle(percent) {
+      percentNumberSpan.innerHTML = percent + '<span class="percent-sign">%</span>';
+      const msg = getLoveMessage(percent);
+      loveMsgSpan.innerHTML = msg;
+      meterFillDiv.style.width = percent + '%';
+      
+      // نصوص خوارزمية عشوائية لإضفاء طابع علمي فخم
+      const algoVariants = [
+        "🧬 معادلة معهد ماساتشوستس للحب + تحليل الطيف العاطفي 🧬",
+        "📊 خوارزمية Harvard Love Matrix: توافق DNA عاطفي 📊",
+        "🔬 التقييم وفق 13 متغيراً (التقارب الروحي، التكامل الرقمي) 🔬",
+        "✨ نتيجة محرك التوقع العصبي (Neural Love Engine V4.2) ✨",
+        "💎 مستوحى من أبحاث جامعة كامبريدج في كيمياء القلوب 💎",
+        "⚡ خوارزمية القلوب المتجاوبة - تحليل الترددات العاطفية ⚡"
+      ];
+      const randomIndex = Math.floor(Math.random() * algoVariants.length);
+      scientificNoteSpan.innerHTML = "🔍 " + algoVariants[randomIndex] + " 🔍";
+      
+      if (resultArea.style.display === 'none') {
+        resultArea.style.display = 'block';
+        resultArea.style.opacity = '0';
+        resultArea.style.transform = 'translateY(20px)';
+        setTimeout(() => {
+          resultArea.style.transition = 'all 0.5s cubic-bezier(0.2, 0.9, 0.4, 1.2)';
+          resultArea.style.opacity = '1';
+          resultArea.style.transform = 'translateY(0)';
+        }, 10);
+      } else {
+        resultArea.style.transform = 'scale(0.98)';
+        setTimeout(() => {
+          resultArea.style.transform = 'scale(1)';
+        }, 100);
+      }
+    }
+    
+    // دالة المعالجة الرئيسية
+    function handlePrediction() {
+      const yourName = yourNameInput.value;
+      const loverName = loverNameInput.value;
+      
+      if (!yourName || !loverName) {
+        const alertDiv = document.createElement('div');
+        alertDiv.innerText = "⚠️ الرجاء إدخال الاسمين (اسمك واسم حبيبك) ⚠️";
+        alertDiv.style.position = 'fixed';
+        alertDiv.style.bottom = '20px';
+        alertDiv.style.left = '50%';
+        alertDiv.style.transform = 'translateX(-50%)';
+        alertDiv.style.backgroundColor = '#6b2e44cc';
+        alertDiv.style.backdropFilter = 'blur(12px)';
+        alertDiv.style.color = '#fff0f3';
+        alertDiv.style.padding = '12px 24px';
+        alertDiv.style.borderRadius = '50px';
+        alertDiv.style.fontWeight = 'bold';
+        alertDiv.style.zIndex = '1000';
+        alertDiv.style.border = '1px solid #ffa5c2';
+        alertDiv.style.fontFamily = 'inherit';
+        alertDiv.style.textAlign = 'center';
+        document.body.appendChild(alertDiv);
+        setTimeout(() => {
+          alertDiv.style.opacity = '0';
+          setTimeout(() => alertDiv.remove(), 500);
+        }, 2500);
+        return;
+      }
+      
+      // حالة انتظار فاخرة
+      if (resultArea.style.display === 'none') {
+        resultArea.style.display = 'block';
+        resultArea.style.opacity = '0.8';
+      }
+      percentNumberSpan.innerHTML = '♥' + '<span style="font-size:2rem;">⚙️</span>' + '♥';
+      loveMsgSpan.innerHTML = 'خوارزمية الحب تعمل ...';
+      meterFillDiv.style.width = '30%';
+      scientificNoteSpan.innerHTML = '🌀 جلب البيانات من المستشعرات العاطفية المتقدمة 🌀';
+      
+      // محاكاة لحظية للحساب (تأثير علمي)
+      setTimeout(() => {
+        const finalPercent = scientificLoveAlgorithm(yourName, loverName);
+        if (finalPercent === null) {
+          percentNumberSpan.innerHTML = '?%';
+          loveMsgSpan.innerHTML = 'عذراً، حدث خلل في المعادلة، أعد المحاولة.';
+          meterFillDiv.style.width = '0%';
+          scientificNoteSpan.innerHTML = '❄️ تأكد من إدخال نصوص صالحة ❄️';
+          return;
+        }
+        showResultWithStyle(finalPercent);
+      }, 380);
+    }
+    
+    predictBtn.addEventListener('click', handlePrediction);
+    
+    // إضافة حدث Enter للحقول
+    const inputs = [yourNameInput, loverNameInput];
+    inputs.forEach(inp => {
+      inp.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handlePrediction();
+        }
+      });
+    });
+    
+    // -----------------------------
+    // خلفية قلوب متحركة ديناميكية فخمة
+    // -----------------------------
+    function createFloatingHearts() {
+      const container = document.getElementById('heartsContainer');
+      const heartCount = 48;
+      for (let i = 0; i < heartCount; i++) {
+        const heartDiv = document.createElement('div');
+        heartDiv.classList.add('heart');
+        const size = Math.floor(Math.random() * 35 + 15);
+        heartDiv.style.fontSize = size + 'px';
+        const opacityVal = Math.random() * 0.6 + 0.2;
+        heartDiv.style.opacity = opacityVal;
+        heartDiv.style.color = `rgba(255, ${Math.floor(80 + Math.random() * 100)}, ${Math.floor(130 + Math.random() * 70)}, ${opacityVal+0.1})`;
+        heartDiv.style.left = Math.random() * 100 + '%';
+        const duration = Math.random() * 12 + 8;
+        heartDiv.style.animationDuration = duration + 's';
+        const delay = Math.random() * 20;
+        heartDiv.style.animationDelay = delay + 's';
+        const heartSymbols = ['❤️', '💖', '💗', '💓', '💕', '💞', '♥', '💘'];
+        const randomHeart = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+        heartDiv.innerHTML = randomHeart;
+        heartDiv.style.textShadow = `0 0 ${Math.random() * 8 + 4}px #ff507a`;
+        container.appendChild(heartDiv);
+      }
+    }
+    
+    createFloatingHearts();
+    
+    // إضافة قلوب جديدة بشكل دوري لتجديد الخلفية
+    setInterval(() => {
+      const container = document.getElementById('heartsContainer');
+      const extraHeart = document.createElement('div');
+      extraHeart.classList.add('heart');
+      const size = Math.floor(Math.random() * 40 + 12);
+      extraHeart.style.fontSize = size + 'px';
+      extraHeart.style.left = Math.random() * 100 + '%';
+      extraHeart.style.animationDuration = Math.random() * 12 + 7 + 's';
+      extraHeart.style.opacity = Math.random() * 0.7 + 0.2;
+      extraHeart.style.color = `rgba(255, 100, 140, ${Math.random() * 0.7 + 0.3})`;
+      extraHeart.innerHTML = ['💖', '💗', '❤️‍🔥', '💞', '♥️', '💘'][Math.floor(Math.random()*6)];
+      container.appendChild(extraHeart);
+      setTimeout(() => {
+        if(extraHeart && extraHeart.remove) extraHeart.remove();
+      }, 15000);
+    }, 4500);
+    
+  })();
+</script>
+</body>
+</html>
+```
